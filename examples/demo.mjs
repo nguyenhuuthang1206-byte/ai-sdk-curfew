@@ -8,6 +8,7 @@ import { z } from "zod";
 import { createCurfew, judge, usd } from "../dist/index.js";
 import { scriptedModel } from "./scripted-model.mjs";
 
+const num = (x, digits) => (x == null ? "n/a" : x.toFixed(digits));
 const live = process.argv.includes("--pay");
 const wallet = process.argv.includes("--wallet");
 const envFile = new URL("../.env", import.meta.url);
@@ -71,7 +72,7 @@ if (!latest) {
   console.log(`tx        ${live ? receipt.transaction : "(sample, nothing was paid)"}`);
   if (live) console.log(`          https://basescan.org/tx/${receipt.transaction}`);
   console.log(`brief     ${brief.asOf}, ${brief.events.length} events in the next 48h`);
-  for (const c of brief.coins) console.log(`          ${c.symbol.toUpperCase().padEnd(5)}${String(c.price).padStart(12)}  ${c.change24h}% 24h`);
+  for (const c of brief.coins) console.log(`          ${c.symbol.toUpperCase().padEnd(5)}${num(c.price, 2).padStart(12)}  ${num(c.change24h, 1)}% 24h`);
   for (const e of brief.events) console.log(`          ${e.date} ${e.time ?? "--:--"} ET  [${e.importance}] ${e.title}`);
   console.log(`verdict   ${v.action}: ${v.reason}`);
   console.log(`swap      ${outcome}`);
