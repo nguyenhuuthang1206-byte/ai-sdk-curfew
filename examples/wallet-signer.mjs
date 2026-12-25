@@ -6,7 +6,7 @@ import { createServer } from "node:http";
 const page = (path) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Sign one payment</title>
 <style>body{font:16px/1.6 "Segoe UI",system-ui,sans-serif;background:#F3F0EA;color:#1F1E1D;max-width:560px;margin:64px auto;padding:0 24px}
-h1{font-size:25px;font-weight:600}dl{display:grid;grid-template-columns:88px 1fr;gap:8px;border-block:1px solid #D8D4CC;padding:16px 0}
+h1{font-size:25px;font-weight:600}dl{display:grid;grid-template-columns:88px 1fr;gap:8px;border-block:1px solid #D8D4CC;padding:16px 0}dl[hidden]{display:none}
 dt{color:#6B665E}dd{margin:0;font-family:"Cascadia Mono",monospace;font-size:14px;overflow-wrap:anywhere}
 button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:12px 24px;background:#B5562F;color:#fff;cursor:pointer}button:disabled{opacity:.5}</style>
 <h1 id="t">Connect the wallet that will pay</h1><dl id="d" hidden></dl><button id="b">Connect wallet</button><p id="s" role="status"></p>
@@ -34,7 +34,7 @@ const DOMAIN = [
   { name: "chainId", type: "uint256" }, { name: "verifyingContract", type: "address" },
 ];
 
-export async function walletSigner({ timeoutMs = 60 * 60_000 } = {}) {
+export async function walletSigner({ timeoutMs = Number(process.env.WALLET_PAGE_MINUTES ?? 60) * 60_000 } = {}) {
   const path = `/${randomBytes(12).toString("hex")}`;
   let request, gotAccount, gotSignature;
   const account = new Promise((r) => (gotAccount = r));
