@@ -34,7 +34,7 @@ const DOMAIN = [
   { name: "chainId", type: "uint256" }, { name: "verifyingContract", type: "address" },
 ];
 
-export async function walletSigner({ timeoutMs = 10 * 60_000 } = {}) {
+export async function walletSigner({ timeoutMs = 60 * 60_000 } = {}) {
   const path = `/${randomBytes(12).toString("hex")}`;
   let request, gotAccount, gotSignature;
   const account = new Promise((r) => (gotAccount = r));
