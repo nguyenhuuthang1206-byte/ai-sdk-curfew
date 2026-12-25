@@ -1,0 +1,28 @@
+{
+  "name": "ai-sdk-curfew",
+  "version": "0.1.0",
+  "description": "A trading curfew for Vercel AI SDK agents. Buys the Blockchain IQ market brief over x402 for $0.01 and blocks trade tools around CPI, FOMC and other high-importance releases.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Thang Nguyen",
+  "engines": { "node": ">=22" },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "demo": "node examples/demo.mjs",
+    "demo:paid": "node examples/demo.mjs --pay",
+    "demo:wallet": "node examples/demo.mjs --pay --wallet"
+  },
+  "dependencies": {
+    "@x402/core": "2.35.0",
+    "@x402/evm": "2.35.0",
+    "viem": "2.58.15"
+  },
+  "peerDependencies": { "ai": "^7.0.0", "zod": "^4.0.0" },
+  "devDependencies": { "@types/node": "^22.0.0", "ai": "7.1.20", "typescript": "^5.9.0", "zod": "4.6.7" }
+}
